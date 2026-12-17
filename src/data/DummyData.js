@@ -19,13 +19,13 @@ export const trips = [
         route : 13,
         origin : "",
         destinations : "W Campus and Library West Side",
-        departure : "9:05 AM",
+        departure : "9:00 AM",
         arrival : "9:25 AM",
         stepFree : true,
         ramp : true,
         wheelchairSpace : true,
         accomadation : ["Requested", "Not Confirmed", "Confirmed"],
-        estimate : "20 minutes",
+        estimate : "25 minutes",
         walking : false
     },
     {
@@ -33,18 +33,18 @@ export const trips = [
         route : 15,
         origin : "",
         destinations : "W Campus and Library West Side",
-        departure : "9:07 AM",
+        departure : "9:05 AM",
         arrival : "9:30 AM",
         stepFree : true,
         ramp : true,
         wheelchairSpace : true,
         accomadation : ["Requested", "Not Confirmed", "Confirmed"],
-        estimate : "20 minutes",
+        estimate : "25 minutes",
         walking : false
     },
     {
         trip : 4, 
-        route : 15,
+        route : 17,
         origin : "",
         destinations : "W Campus and Library West Side",
         departure : "9:10 AM",
@@ -53,7 +53,7 @@ export const trips = [
         ramp : true,
         wheelchairSpace : true,
         accomadation : ["Requested", "Not Confirmed", "Confirmed"],
-        estimate : "20 minutes",
+        estimate : "25 minutes",
         walking : false
     }
 ]
@@ -74,10 +74,10 @@ export const destinations = [
 
 //
 export const preferences = [
-    { id : "stepFree", label : "Would you prefer route to be step free?", saved : true},
-    { id : "ramp", label : "Would you prefer access to a ramp in your route?", saved : true},
-    { id : "wheelchairSpace", label : "Would you prefer having wheelchair space?", saved : true},
-    { id : "walking", label : "Do you want to walk the remaining distance?", saved : false}
+    { id : "stepFree", label : "Would you prefer route to be step free?", savedDefault : true},
+    { id : "ramp", label : "Would you prefer access to a ramp in your route?", savedDefault : true},
+    { id : "wheelchairSpace", label : "Would you prefer having wheelchair space?", savedDefault : true},
+    { id : "walking", label : "Do you want to walk the remaining distance?", savedDefault : false}
 ]
 
 // 

@@ -2,8 +2,8 @@ import { NavLink } from "react-router-dom";
 
 function Navbar() {
     return (
-        <nav aria-label="Main Navigation">
-            <ul>
+        <nav className="navbar" aria-label="Main Navigation">
+            <ul className="navbar-list">
                 <li>
                     <NavLink to="/" end>
                         Plan Trip
