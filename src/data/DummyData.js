@@ -1,0 +1,94 @@
+// 
+export const trips = [
+    {
+        trip : 1, 
+        route : 11,
+        origin : "",
+        destinations : "W Campus and Library West Side",
+        departure : "9:00 AM",
+        arrival : "9:20 AM",
+        stepFree : true,
+        ramp : true,
+        wheelchairSpace : true,
+        accomadation : ["Requested", "Not Confirmed", "Confirmed"],
+        estimate : "20 minutes",
+        walking : false
+    },
+    {
+        trip : 2, 
+        route : 13,
+        origin : "",
+        destinations : "W Campus and Library West Side",
+        departure : "9:05 AM",
+        arrival : "9:25 AM",
+        stepFree : true,
+        ramp : true,
+        wheelchairSpace : true,
+        accomadation : ["Requested", "Not Confirmed", "Confirmed"],
+        estimate : "20 minutes",
+        walking : false
+    },
+    {
+        trip : 3, 
+        route : 15,
+        origin : "",
+        destinations : "W Campus and Library West Side",
+        departure : "9:07 AM",
+        arrival : "9:30 AM",
+        stepFree : true,
+        ramp : true,
+        wheelchairSpace : true,
+        accomadation : ["Requested", "Not Confirmed", "Confirmed"],
+        estimate : "20 minutes",
+        walking : false
+    },
+    {
+        trip : 4, 
+        route : 15,
+        origin : "",
+        destinations : "W Campus and Library West Side",
+        departure : "9:10 AM",
+        arrival : "9:35 AM",
+        stepFree : true,
+        ramp : true,
+        wheelchairSpace : true,
+        accomadation : ["Requested", "Not Confirmed", "Confirmed"],
+        estimate : "20 minutes",
+        walking : false
+    }
+]
+
+//
+export const stops = [
+    { id : 1, name : "Bellflower & Abbeyfield SW"}, 
+    { id : 2, name : "Bellflower & Atherton SW"}, 
+    { id : 3, name :"Beach Dr & Dorms S"}, 
+    { id : 4, name :"Beach Dr & W Campus S"}, 
+    { id : 5, name :"W Campus and Library West Side"}
+]
+
+//
+export const destinations = [
+    "W Campus and Library West Side"
+]
+
+//
+export const preferences = [
+    { id : "stepFree", label : "Would you prefer route to be step free?", saved : true},
+    { id : "ramp", label : "Would you prefer access to a ramp in your route?", saved : true},
+    { id : "wheelchairSpace", label : "Would you prefer having wheelchair space?", saved : true},
+    { id : "walking", label : "Do you want to walk the remaining distance?", saved : false}
+]
+
+// 
+export const disruptions = { description : "There is a closure upahead", options : [
+    {id : 1, label : "", estimatedTime : "10", stepFree : true, outcome : ""},
+    {id : 1, label : "", estimatedTime : "10", stepFree : true, outcome : ""},
+    {id : 1, label : "", estimatedTime : "10", stepFree : true, outcome : ""},
+    {id : 1, label : "", estimatedTime : "10", stepFree : true, outcome : ""},
+    {id : 1, label : "", estimatedTime : "10", stepFree : true, outcome : ""}
+]}
+
+//
+export const support = {connecting : "", connected : "", noOperator : "", operatorAvaialble : true}
+
