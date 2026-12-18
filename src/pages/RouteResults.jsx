@@ -2,6 +2,7 @@ import { useContext } from "react"
 import { TripContext } from "../context/TripContext"
 import { trips } from "../data/DummyData"
 import { useNavigate } from "react-router-dom"
+import "../style/RouteResults.css"
 
 export default function RouteResults() {
   // Saves the destination chosen and selected route to TripContext
@@ -13,29 +14,72 @@ export default function RouteResults() {
   
   // It loops through the trips array, returning the details of each trip/route
   // The selected route will be saved and the page change to the Trip Confirm page
-  return (
-    <div>
-      <h1> Routes to {destination} </h1>
+    return (
+    <main className="route-results">
 
-      {trips.map( (trip) => {
-          const saveAndConfirm = () => {
+      <h1>Available Routes</h1>
+
+      <p className="route-destination">
+        {destination}
+      </p>
+
+      <p className="route-count">
+        {trips.length} routes available
+      </p>
+
+      {trips.map((trip) => {
+        const saveAndConfirm = () => {
           setSelectedTripId(trip.trip)
           naviConfirm()
         }
-        return(
-        <div className="card" key={trip.trip}>
-          <h2>Route {trip.route}</h2>
-          <p>Arrives in: {trip.arrival}</p>
-          <p>Trip Length: {trip.estimate}</p>
-          <h2> Accessibility Information</h2>
-          <p>{trip.stepFree ? "Does have step free acess" : "Does not have step free acess"}</p>
-          <p>{trip.ramp ? "Has a ramp" : "Has no ramp"}</p>
-          <p>{trip.wheelchairSpace ? "Has Wheelchair Space" : "Has no Wheelchair Space"}</p>
-          <p>{trip.walking ? "Do not have to travel remaining distance" : "Have to travel remaining distance"}</p>
 
-          <button type="button" onClick={saveAndConfirm}>Select Route</button>
-        </div>
-      )})}
-    </div>
+        return (
+          <div className="result-card" key={trip.trip}>
+
+            <div className="route-header">
+              <h2>Route {trip.route}</h2>
+              <span>{trip.estimate}</span>
+            </div>
+
+            <p className="route-arrival">
+              Arrives at {trip.arrival}
+            </p>
+
+            <div className="route-features">
+
+              <span className={trip.stepFree ? "available" : "unavailable"}>
+                {trip.stepFree ? "✓ Step-free" : "✕ Not step-free"}
+              </span>
+
+              <span className={trip.ramp ? "available" : "unavailable"}>
+                {trip.ramp ? "✓ Ramp access" : "✕ No ramp"}
+              </span>
+
+              <span className={trip.wheelchairSpace ? "available" : "unavailable"}>
+                {trip.wheelchairSpace
+                  ? "✓ Wheelchair space"
+                  : "✕ No wheelchair space"}
+              </span>
+
+              <span className="walking-status">
+                {trip.walking
+                  ? "✓ No walking required"
+                  : "Walking required"}
+              </span>
+
+            </div>
+
+            <button
+              className="select-route-button"
+              type="button"
+              onClick={saveAndConfirm}
+            >
+              Select Route
+            </button>
+
+          </div>
+        )
+      })}
+    </main>
   )
 }

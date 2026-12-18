@@ -2,6 +2,15 @@ import { useContext, useState } from "react"
 import { TripContext } from "../context/TripContext"
 import { destinations, preferences as preferenceOptions} from "../data/DummyData.js"
 import { useNavigate } from "react-router-dom"
+import "../style/PlanTrip.css"
+
+const shortLabels = 
+{
+  stepFree: "Step-free route",
+  ramp: "Ramp access",
+  wheelchairSpace: "Wheelchair space",
+  walking: "Allow walking"
+}
 
 export default function PlanTrip() {
   // Saves the destination chosen and selected accessibility preferences to TripContext
@@ -30,37 +39,62 @@ export default function PlanTrip() {
 
   // Shows a list of destinations (there's only one destination in the dummy data file), able to select accessibility preferences, 
   // and trying to move to the reults page without picking a destination will show a error message
-  return (
-    <div >
+    return (
+    <main className="plan-trip">
       <h1>Plan Trip</h1>
-      <label htmlFor={"destination"}> Choose a destination: </label>
-        <select id="destination" value={destination} onChange={(e) => setDestination(e.target.value)}>
-          <option value=""> Choose a Destination </option>
-            {destinations.map( (place) => (
-              <option key={place} value={place}>
-                {place}
-              </option>
-            )
-            )
-            }
-      </select>
-      {error && (
-        <p role="alert">
-          {error}
-        </p>
-      )}
-      <fieldset>
-        <legend> Accessibilty Preferences </legend>
-        {preferenceOptions.map( (item) => (
-            <div key={item.id}>
-                <input type="checkbox" id = {item.id} checked = {!!preferences[item.id]} onChange={() => togglePreference(item.id)} />
-                <label htmlFor={item.id}> Preferences {item.label} </label>
-            </div>
-          ))}
-      </fieldset>
-      <p>Preferences saved and applied</p>
-      <button type="button" onClick={naviResult}> Results </button>
 
-    </div>
+      <div className="destination-section">
+        <label htmlFor="destination">
+          Where are you going?
+        </label>
+
+        <select
+          id="destination"
+          value={destination}
+          onChange={(e) => setDestination(e.target.value)}
+        >
+          <option value="">Choose a Destination</option>
+
+          {destinations.map((place) => (
+            <option key={place} value={place}>
+              {place}
+            </option>
+          ))}
+        </select>
+
+        {error && (
+          <p className="trip-error" role="alert">
+            {error}
+          </p>
+        )}
+      </div>
+
+      <fieldset className="preference-card">
+        <legend>Accessibility Preferences</legend>
+
+        {preferenceOptions.map((item) => (
+          <label className="preference-row" key={item.id}>
+            <span>{shortLabels[item.id] || item.label}</span>
+
+            <input
+              className="preference-toggle"
+              type="checkbox"
+              role="switch"
+              id={item.id}
+              checked={!!preferences[item.id]}
+              onChange={() => togglePreference(item.id)}
+            />
+          </label>
+        ))}
+      </fieldset>
+
+      <button
+        className="find-routes-button"
+        type="button"
+        onClick={naviResult}
+      >
+        Find Routes
+      </button>
+    </main>
   )
 }

@@ -2,38 +2,92 @@ import { useContext } from "react"
 import { TripContext } from "../context/TripContext"
 import { trips } from "../data/DummyData"
 import { useNavigate } from "react-router-dom"
+import "../style/TripConfirm.css"
 
 export default function TripConfirm() {
-  const {selectedTripId} = useContext(TripContext)
+  const {selectedTripId, setTripStatus} = useContext(TripContext)
 
   const navigate = useNavigate()
-  const naviStatus = () => navigate("/status")
+  const naviStatus = () => 
+  {
+  setTripStatus("confirmed")
+  navigate("/status")
+  }
   const naviResult = () => navigate("/results")
 
 
   const selectedTrip = trips.find((trip) => trip.trip === selectedTripId);
 
-  return (
-    <div>
-      <h1>Trip Confirmation</h1>
-      <p>Selected Trip ID: {String(selectedTripId)}</p>
+    return (
+    <main className="trip-confirm">
+      <h1>Confirm Trip</h1>
+
       {selectedTrip ? (
-        <div>
+        <div className="confirm-card">
+
           <h2>Route {selectedTrip.route}</h2>
-          <p>Arrives in: {selectedTrip.arrival}</p>
-          <p>Trip Length: {selectedTrip.estimate}</p>
-          <h2> Accessibility Information</h2>
-          <p>{selectedTrip.stepFree ? "Does have step free acess" : "Does not have step free acess"}</p>
-          <p>{selectedTrip.ramp ? "Has a ramp" : "Has no ramp"}</p>
-          <p>{selectedTrip.wheelchairSpace ? "Has Wheelchair Space" : "Has no Wheelchair Space"}</p>
-          <p>{selectedTrip.walking ? "Do not have to travel remaining distance" : "Have to travel remaining distance"}</p>
 
-          <button type="button" onClick={naviStatus}>Confirm Route</button>
-          <button type="button" onClick={naviResult}>Return to Results</button>
+          <p>Destination:</p>
+          <p>{selectedTrip.destinations}</p>
 
-        </div>) : (
-          <p role="alert"> No matching trip was found</p>
-        )}  
-    </div>
+          <hr />
+
+          <div className="confirm-row">
+            <span>Arrival time</span>
+            <strong>{selectedTrip.arrival}</strong>
+          </div>
+
+          <div className="confirm-row">
+            <span>Trip duration</span>
+            <strong>{selectedTrip.estimate}</strong>
+          </div>
+
+          <hr />
+
+          <h3>Accessibility</h3>
+
+          <div className="confirm-features">
+            <p>{selectedTrip.stepFree
+              ? "✓ Step-free access" : "✕ Not step-free"}</p>
+
+            <p>{selectedTrip.ramp
+              ? "✓ Ramp access" : "✕ No ramp"}</p>
+
+            <p>{selectedTrip.wheelchairSpace
+              ? "✓ Wheelchair space" : "✕ No wheelchair space"}</p>
+
+            <p>{selectedTrip.walking
+              ? "No walking required" : "Walking required"}</p>
+          </div>
+
+          <button
+            className="confirm-button"
+            type="button"
+            onClick={naviStatus}
+          >
+            Confirm Trip
+          </button>
+
+          <button
+            className="return-button"
+            type="button"
+            onClick={naviResult}
+          >
+            Back to Routes
+          </button>
+
+        </div>
+      ) : (
+        <div>
+          <p role="alert">No trip selected.</p>
+          <button
+            className="return-button"
+            onClick={naviResult}
+          >
+            Back to Routes
+          </button>
+        </div>
+      )}
+    </main>
   )
 }
