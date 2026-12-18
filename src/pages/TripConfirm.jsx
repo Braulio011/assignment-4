@@ -2,6 +2,9 @@ import { useContext } from "react"
 import { TripContext } from "../context/TripContext"
 import { trips } from "../data/DummyData"
 import { useNavigate } from "react-router-dom"
+import { useAutoRead } from "../utils/speech.js"
+import ReadAloudButton from "../components/ReadAloudButton.jsx"
+import { featureText } from "../utils/trips.js"
 import "../style/TripConfirm.css"
 
 export default function TripConfirm() {
@@ -18,28 +21,12 @@ export default function TripConfirm() {
 
   const selectedTrip = trips.find((trip) => trip.trip === selectedTripId);
 
-  function readAloud() {
-  if (!selectedTrip) return
+  const summary = selectedTrip
+    ? `Confirm trip. Route ${selectedTrip.route}. Destination: ${selectedTrip.destinations}. Arrival time: ${selectedTrip.arrival}. Trip duration: ${selectedTrip.estimate}. ${featureText(selectedTrip)}`
+    : ""
 
-  const message = `
-    Route ${selectedTrip.route}.
-    Destination: ${selectedTrip.destinations}.
-    Arrival time: ${selectedTrip.arrival}.
-    Trip duration: ${selectedTrip.estimate}.
-    ${selectedTrip.stepFree ? "Step-free access available." : "No step-free access."}
-    ${selectedTrip.ramp ? "Ramp available." : "No ramp available."}
-    ${selectedTrip.wheelchairSpace ? "Wheelchair space available." : "No wheelchair space."}
-    ${selectedTrip.walking ? "Walking required." : "No walking required."}
-  `
+  useAutoRead(summary)
 
-  window.speechSynthesis.cancel()
-
-  const speech = new SpeechSynthesisUtterance(message)
-  speech.lang = "en-US"
-  speech.rate = 0.9
-
-  window.speechSynthesis.speak(speech)
-}
     return (
     <main className="trip-confirm">
       <h1>Confirm Trip</h1>
@@ -98,13 +85,7 @@ export default function TripConfirm() {
             Back to Routes
           </button>
 
-          <button
-              className="read-aloud-button"
-              onClick={readAloud}
-              type="button"
-            >
-              Read Aloud
-            </button>
+          <ReadAloudButton text={summary} className="read-aloud-button" />
         </div>
 
       ) : (

@@ -2,6 +2,10 @@ import { useContext, useEffect, useState } from "react"
 import { TripContext } from "../context/TripContext"
 import { trips } from "../data/DummyData"
 import { useNavigate } from "react-router-dom"
+import { useAutoRead } from "../utils/speech.js"
+import ReadAloudButton from "../components/ReadAloudButton.jsx"
+import { addMinutes } from "../utils/time.js"
+import { disruptions } from "../data/DummyData"
 import "../style/TripStatus.css"
 
 const stages = ["Confirmed", "Boarding", "In Transit", "Arrived"]
@@ -9,9 +13,12 @@ const stages = ["Confirmed", "Boarding", "In Transit", "Arrived"]
 export default function TripStatus() {
   const {
     selectedTripId,
-    setSelectedTripId,
-    tripStatus,
-    setTripStatus
+        tripStatus,
+    setTripStatus,
+    setDisruption,
+    acceptedDelay,
+    notice,
+    clearTrip
   } = useContext(TripContext)
 
   const navigate = useNavigate()
@@ -20,7 +27,9 @@ export default function TripStatus() {
     (trip) => trip.trip === selectedTripId
   )
 
-  const [seconds, setSeconds] = useState(10)
+  // Demo countdown in seconds. Long enough to try the simulation controls; a delay the passenger
+  // chose to wait out adds 10 seconds.
+  const [seconds, setSeconds] = useState(20 + (acceptedDelay ? 10 : 0))
 
   const stageIndex = {
     confirmed: 0,
@@ -57,9 +66,14 @@ export default function TripStatus() {
 
   // Return to the home page
   function finishTrip() {
-    setTripStatus(null)
-    setSelectedTripId(null)
+    clearTrip()
     navigate("/")
+  }
+
+  // Prototype controls: start a simulated disruption and show the alert
+  function simulate(type) {
+    setDisruption({ type })
+    navigate("/alert")
   }
 
   // Current status message
@@ -70,32 +84,16 @@ export default function TripStatus() {
     arrived: "Destination reached"
   }[tripStatus]
 
-  function readAloud() {
-    if (!selectedTrip) return
+  const estimatedArrival = selectedTrip
+    ? addMinutes(selectedTrip.arrival, acceptedDelay)
+    : ""
 
-    const message = `
-      Route ${selectedTrip.route}.
-      Destination: ${selectedTrip.destinations}.
-      Current status: ${statusMessage}.
-      ${tripStatus === "confirmed"
-        ? "Please wait at your pickup location."
-        : ""}
-      ${tripStatus === "boarding"
-        ? "Your vehicle is ready. Confirm when you have boarded."
-        : ""}
-      ${tripStatus === "arrived"
-        ? "You have reached your destination."
-        : ""}
-    `
+  // Status comes first, then the trip details
+  const summary = selectedTrip && tripStatus
+    ? `Trip status: ${statusMessage}. ${notice ? notice + " " : ""}Route ${selectedTrip.route} to ${selectedTrip.destinations}. Estimated arrival ${estimatedArrival}. ${tripStatus === "confirmed" ? "Please wait at your pickup location." : ""} ${tripStatus === "boarding" ? "Your vehicle is ready. Confirm when you have boarded." : ""} ${tripStatus === "arrived" ? "You have reached your destination." : ""}`
+    : ""
 
-    window.speechSynthesis.cancel()
-
-    const speech = new SpeechSynthesisUtterance(message)
-    speech.lang = "en-US"
-    speech.rate = 0.9
-
-    window.speechSynthesis.speak(speech)
-  }
+  useAutoRead(summary)
 
   // No active trip
   if (!selectedTrip || !tripStatus) {
@@ -155,12 +153,20 @@ export default function TripStatus() {
 
         <h2>Route {selectedTrip.route}</h2>
         <p>{selectedTrip.destinations}</p>
+        <p>Estimated arrival: <strong>{estimatedArrival}</strong></p>
+        <p>Accessibility accommodations: <strong>Confirmed</strong></p>
+
+        {notice && (
+          <p className="status-notice" role="status">
+            {notice}
+          </p>
+        )}
 
         <hr />
 
         <p>Current Status</p>
 
-        <h2 className="current-status" role="status">
+        <h2 className="current-status" aria-live="polite">
           {statusMessage}
         </h2>
 
@@ -238,18 +244,30 @@ export default function TripStatus() {
       {tripStatus !== "arrived" && (
         <button
           className="assistance-button"
-          onClick={() => navigate("/support")}
+          onClick={() => navigate("/support", { state: { autoStart: true } })}
         >
           Request Assistance
         </button>
       )}
 
-      <button
-        className="read-aloud-button"
-        onClick={readAloud}
-      >
-        Read Aloud
-      </button>
+      {/* Prototype controls: not part of the passenger app */}
+      {tripStatus === "confirmed" && (
+        <details className="sim-panel">
+          <summary>Prototype controls (for reviewers)</summary>
+          <p>These buttons simulate events that would normally come from the vehicle system.</p>
+          <button type="button" onClick={() => simulate("delay")}>
+            Simulate {disruptions.delay.minutes}-minute delay
+          </button>
+          <button type="button" onClick={() => simulate("cancel")}>
+            Simulate cancellation
+          </button>
+          <button type="button" onClick={() => setSeconds(0)}>
+            Skip wait (vehicle arrives now)
+          </button>
+        </details>
+      )}
+
+      <ReadAloudButton text={summary} className="read-aloud-button" />
 
     </main>
   )

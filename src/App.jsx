@@ -4,6 +4,7 @@ import './style/Variables.css'
 import './style/Buttons.css'
 import './style/Cards.css'
 import './style/Navigation.css'
+import './style/Disruption.css'
 import { Route, Routes } from 'react-router-dom'
 
 import PlanTrip from './pages/PlanTrip.jsx'

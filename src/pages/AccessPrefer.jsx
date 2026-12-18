@@ -1,5 +1,6 @@
 import { useContext, useState } from "react"
 import { TripContext } from "../context/TripContext"
+import { preferences as preferenceData } from "../data/DummyData.js"
 import "../style/AccessPrefer.css"
 
 const options = [
@@ -10,10 +11,10 @@ const options = [
 ]
 
 export default function AccessPrefer() {
-  const { preferences, setPreferences } = useContext(TripContext)
+  const { preferences, setPreferences, autoRead, setAutoRead } = useContext(TripContext)
 
   const [draft, setDraft] = useState({ ...preferences })
-  const [saved, setSaved] = useState(false)
+  const [saved, setSaved] = useState("")
 
   function togglePreference(id) {
     setDraft(previous => ({
@@ -21,32 +22,46 @@ export default function AccessPrefer() {
       [id]: !previous[id]
     }))
 
-    setSaved(false)
+    setSaved("")
   }
 
   function savePreferences() {
     setPreferences({ ...draft })
 
-    localStorage.setItem(
-      "accessibilityPreferences",
-      JSON.stringify(draft)
-    )
+    try {
+      localStorage.setItem("accessibilityPreferences", JSON.stringify(draft))
+    } catch {
+      // Saving is optional; preferences still apply for this visit
+    }
 
-    setSaved(true)
+    setSaved("Preferences saved successfully.")
   }
 
   function resetPreferences() {
-    const defaults = {
-      stepFree: false,
-      ramp: false,
-      wheelchairSpace: false,
-      walking: true
-    }
+    const defaults = {}
+    preferenceData.forEach((item) => {
+      defaults[item.id] = item.savedDefault
+    })
 
     setDraft(defaults)
     setPreferences(defaults)
-    localStorage.removeItem("accessibilityPreferences")
-    setSaved(false)
+    try {
+      localStorage.removeItem("accessibilityPreferences")
+    } catch {
+      // Nothing saved to remove
+    }
+    setSaved("Preferences reset to the defaults.")
+  }
+
+  // Applies right away and is remembered in this browser
+  function toggleAutoRead() {
+    const next = !autoRead
+    setAutoRead(next)
+    try {
+      localStorage.setItem("autoRead", JSON.stringify({ on: next }))
+    } catch {
+      // Setting still applies for this visit
+    }
   }
 
   return (
@@ -58,9 +73,9 @@ export default function AccessPrefer() {
         Set your accessibility preferences for future trips.
       </p>
 
-      <h3 id="accessibility-heading" className="settings-heading">
+      <h2 id="accessibility-heading" className="settings-heading">
           Accessibility Preferences
-        </h3>
+        </h2>
 
         <fieldset
           className="settings-card"
@@ -93,9 +108,29 @@ export default function AccessPrefer() {
 
       {saved && (
         <p className="settings-feedback" role="status">
-          Preferences saved successfully.
+          {saved}
         </p>
       )}
+
+      <h2 id="audio-heading" className="settings-heading">
+        Audio
+      </h2>
+
+      <fieldset className="settings-card" aria-labelledby="audio-heading">
+        <label className="settings-row">
+          <span>Read screens and updates aloud automatically</span>
+          <input
+            className="settings-toggle"
+            type="checkbox"
+            role="switch"
+            checked={autoRead}
+            onChange={toggleAutoRead}
+          />
+        </label>
+        <p className="settings-note">
+          Applies right away. A Read Aloud button is also on most screens.
+        </p>
+      </fieldset>
 
       <button
         className="reset-settings-button"
