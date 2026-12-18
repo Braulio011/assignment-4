@@ -7,8 +7,8 @@ Tools and dependencies: React, Vite (v8.4.2), React Router, ESLint with eslint-p
 **How to run locally:**
 1. Clone repo
 2. Install Node js
-3. Run npm install in terminal
-4. Run npm run dev in terminal
+3. Run `npm install` in terminal
+4. Run `npm run dev` in terminal
 5. Open the local address that npm run dev prints out
 
 Mock Data: The mock data file is located in the file path (src/data/DummyData.js) . All pieces of data are made-up.
