@@ -1,10 +1,10 @@
-Assignment4 - Final UI Implementation and Deployment
+# Assignment 4 - Final UI Implementation and Deployment
 
-Live URL: https://assignment-4-ruddy.vercel.app
+**Live URL:** https://assignment-4-ruddy.vercel.app
 
 Tools and dependencies: React, Vite (v8.4.2), React Router, ESLint with eslint-plugin-jsx-a11y, Node.js (Version v26.15.0), Vercel 
 
-How to run locally:
+**How to run locally:**
 1. Clone repo
 2. Install Node js
 3. Run npm install in terminal
