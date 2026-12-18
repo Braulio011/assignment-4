@@ -23,7 +23,7 @@ export const trips = [
         arrival : "9:25 AM",
         stepFree : true,
         ramp : true,
-        wheelchairSpace : true,
+        wheelchairSpace : false,
         accomadation : ["Requested", "Not Confirmed", "Confirmed"],
         estimate : "25 minutes",
         walking : false
@@ -35,7 +35,7 @@ export const trips = [
         destinations : "W Campus and Library West Side",
         departure : "9:05 AM",
         arrival : "9:30 AM",
-        stepFree : true,
+        stepFree : false,
         ramp : true,
         wheelchairSpace : true,
         accomadation : ["Requested", "Not Confirmed", "Confirmed"],
@@ -55,6 +55,20 @@ export const trips = [
         accomadation : ["Requested", "Not Confirmed", "Confirmed"],
         estimate : "25 minutes",
         walking : false
+    },
+    {
+        trip : 5,
+        route : 19,
+        origin : "",
+        destinations : "W Campus and Library West Side",
+        departure : "9:10 AM",
+        arrival : "9:35 AM",
+        stepFree : false,
+        ramp : false,
+        wheelchairSpace : false,
+        accomadation : ["Requested", "Not Confirmed", "Confirmed"],
+        estimate : "25 minutes",
+        walking : true
     }
 ]
 
@@ -81,14 +95,15 @@ export const preferences = [
 ]
 
 // 
-export const disruptions = { description : "There is a closure upahead", options : [
-    {id : 1, label : "", estimatedTime : "10", stepFree : true, outcome : ""},
-    {id : 1, label : "", estimatedTime : "10", stepFree : true, outcome : ""},
-    {id : 1, label : "", estimatedTime : "10", stepFree : true, outcome : ""},
-    {id : 1, label : "", estimatedTime : "10", stepFree : true, outcome : ""},
-    {id : 1, label : "", estimatedTime : "10", stepFree : true, outcome : ""}
-]}
+export const disruptions = {
+    delay : { minutes : 10, title : "Your vehicle is delayed", description : "Your vehicle is running about 10 minutes late." },
+    cancel : { title : "Your trip was cancelled", description : "Your vehicle will not be arriving." }
+}
 
 //
-export const support = {connecting : "", connected : "", noOperator : "", operatorAvaialble : true}
-
+export const support = {
+    connectingSeconds : 3,
+    operatorName : "Operator Sam",
+    reply : "Hi, this is Sam. I can see your trip. How can I help?",
+    callbackMinutes : 5
+}

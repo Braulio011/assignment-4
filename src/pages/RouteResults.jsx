@@ -1,7 +1,10 @@
 import { useContext } from "react"
 import { TripContext } from "../context/TripContext"
 import { trips } from "../data/DummyData"
-import { useNavigate } from "react-router-dom"
+import { useNavigate, Link } from "react-router-dom"
+import { matchesPreferences } from "../utils/trips.js"
+import ReadAloudButton from "../components/ReadAloudButton.jsx"
+import { useAutoRead } from "../utils/speech.js"
 import "../style/RouteResults.css"
 
 export default function RouteResults() {
@@ -10,11 +13,14 @@ export default function RouteResults() {
   const navigate = useNavigate()
   const naviConfirm = () => navigate("/confirm")
 
-  const filteredTrips = trips.filter(trip =>
-  (!preferences.stepFree || trip.stepFree) &&
-  (!preferences.ramp || trip.ramp) &&
-  (!preferences.wheelchairSpace || trip.wheelchairSpace) &&
-  (preferences.walking || !trip.walking))  //Default to true, if false, no routes show.
+  const filteredTrips = trips.filter(trip => matchesPreferences(trip, preferences))
+
+  const count = filteredTrips.length
+  const summary = count === 0
+    ? "Available routes. No routes match your accessibility preferences."
+    : `Available routes. ${count} ${count === 1 ? "route" : "routes"} available. ${filteredTrips.map((trip) => `Route ${trip.route}, arrival time ${trip.arrival}.`).join(" ")}`
+
+  useAutoRead(summary)
 
   return (
     <main className="route-results">
@@ -26,13 +32,15 @@ export default function RouteResults() {
       </p>
 
       <p className="route-count">
-        {filteredTrips.length} routes available
+        {filteredTrips.length} {filteredTrips.length === 1 ? "route" : "routes"} available
         </p>
 
 
-      {filteredTrips.length === 0 && (<p role="status">
-        No routes match your accessibility preferences.
-      </p>)}
+      {filteredTrips.length === 0 && (
+        <p role="status">
+          No routes match your accessibility preferences. <Link to="/">Change your preferences</Link> to see more routes.
+        </p>
+      )}
 
       {filteredTrips.map((trip) => {
         const saveAndConfirm = () => {
@@ -87,6 +95,7 @@ export default function RouteResults() {
           </div>
         )
       })}
+      <ReadAloudButton text={summary} />
     </main>
   )
 }

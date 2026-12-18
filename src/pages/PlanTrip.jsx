@@ -2,6 +2,8 @@ import { useContext, useState } from "react"
 import { TripContext } from "../context/TripContext"
 import { destinations, preferences as preferenceOptions} from "../data/DummyData.js"
 import { useNavigate } from "react-router-dom"
+import ReadAloudButton from "../components/ReadAloudButton.jsx"
+import { useAutoRead } from "../utils/speech.js"
 import "../style/PlanTrip.css"
 
 const shortLabels = 
@@ -15,6 +17,9 @@ const shortLabels =
 export default function PlanTrip() {
   // Saves the destination chosen and selected accessibility preferences to TripContext
   const {destination, setDestination, preferences, setPreferences } = useContext(TripContext)
+
+  const summary = "Plan trip. Choose a destination."
+  useAutoRead(summary)
 
   //Navigates to the Results page, shows a error if no destination is picked
   const navigate = useNavigate()
@@ -69,9 +74,9 @@ export default function PlanTrip() {
         )}
       </div>
 
-      <h3 id="plan-preference-heading" className="preference-heading">
+      <h2 id="plan-preference-heading" className="preference-heading">
           Accessibility Preferences
-        </h3>
+        </h2>
 
         <fieldset
           className="preference-card"
@@ -101,6 +106,8 @@ export default function PlanTrip() {
       >
         Find Routes
       </button>
+
+      <ReadAloudButton text={summary} />
     </main>
   )
 }
