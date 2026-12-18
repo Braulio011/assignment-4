@@ -69,8 +69,14 @@ export default function PlanTrip() {
         )}
       </div>
 
-      <fieldset className="preference-card">
-        <legend>Accessibility Preferences</legend>
+      <h3 id="plan-preference-heading" className="preference-heading">
+          Accessibility Preferences
+        </h3>
+
+        <fieldset
+          className="preference-card"
+          aria-labelledby="plan-preference-heading"
+>
 
         {preferenceOptions.map((item) => (
           <label className="preference-row" key={item.id}>

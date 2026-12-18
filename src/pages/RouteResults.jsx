@@ -6,15 +6,17 @@ import "../style/RouteResults.css"
 
 export default function RouteResults() {
   // Saves the destination chosen and selected route to TripContext
-  const {destination, setSelectedTripId} = useContext(TripContext)
-
-  //Navigates to the Trip Confirm page
+  const {destination, setSelectedTripId, preferences} = useContext(TripContext)  
   const navigate = useNavigate()
   const naviConfirm = () => navigate("/confirm")
-  
-  // It loops through the trips array, returning the details of each trip/route
-  // The selected route will be saved and the page change to the Trip Confirm page
-    return (
+
+  const filteredTrips = trips.filter(trip =>
+  (!preferences.stepFree || trip.stepFree) &&
+  (!preferences.ramp || trip.ramp) &&
+  (!preferences.wheelchairSpace || trip.wheelchairSpace) &&
+  (preferences.walking || !trip.walking))  //Default to true, if false, no routes show.
+
+  return (
     <main className="route-results">
 
       <h1>Available Routes</h1>
@@ -24,10 +26,15 @@ export default function RouteResults() {
       </p>
 
       <p className="route-count">
-        {trips.length} routes available
-      </p>
+        {filteredTrips.length} routes available
+        </p>
 
-      {trips.map((trip) => {
+
+      {filteredTrips.length === 0 && (<p role="status">
+        No routes match your accessibility preferences.
+      </p>)}
+
+      {filteredTrips.map((trip) => {
         const saveAndConfirm = () => {
           setSelectedTripId(trip.trip)
           naviConfirm()
@@ -63,8 +70,8 @@ export default function RouteResults() {
 
               <span className="walking-status">
                 {trip.walking
-                  ? "✓ No walking required"
-                  : "Walking required"}
+                  ? "Walking required"
+                  : "✓ No walking required"}
               </span>
 
             </div>
